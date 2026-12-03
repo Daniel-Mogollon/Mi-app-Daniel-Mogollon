@@ -2,22 +2,43 @@ import { View, Text, StyleSheet } from 'react-native';
 
 export default function HomeScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.titulo}>Mi App de Pedidos</Text>
+   <View style={styles.controles}>
+  <TouchableOpacity style={styles.boton}>
+    <Text style={styles.textoBoton}>-</Text>
+  </TouchableOpacity>
 
-      <View style={styles.card}>
-        <Text style={styles.nombreProducto}>
-          Hamburguesa Clásica
-        </Text>
+  <Text style={styles.cantidadTexto}>0</Text>
 
-        <Text style={styles.precio}>$ 18.000 COP</Text>
-      </View>
-    </View>
+  <TouchableOpacity style={styles.boton}>
+    <Text style={styles.textoBoton}>+</Text>
+  </TouchableOpacity>
+</View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  controles: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
+    padding: 20,
+  },
+  boton: {
+    backgroundColor: '#007AFF',
+    padding: 10,
+    borderRadius: 5,
+  },
+  textoBoton: {
+    color: '#fff',
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  cantidadTexto: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginHorizontal: 20,
+  },
     flex: 1,
     backgroundColor: '#f5f5f5',
     alignItems: 'center',
