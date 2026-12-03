@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { StyleSheet, TouchableOpacity } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { ThemedView } from '@/components/themed-view';
 import { ThemedText } from '@/components/themed-text';
+import { BotonCantidad } from '@/components/boton-cantidad';
+import { ResumenPedido } from '@/components/resumen-pedido';
 
 const PRECIO_HAMBURGUESA = 18000;
 
@@ -10,13 +12,11 @@ export default function HomeScreen() {
 
   return (
     <ThemedView style={styles.container}>
-
       <ThemedText type="title" style={styles.titulo}>
         Mi App de Pedidos
       </ThemedText>
 
       <ThemedView style={styles.card}>
-
         <ThemedText type="subtitle">
           Hamburguesa Clásica
         </ThemedText>
@@ -26,49 +26,26 @@ export default function HomeScreen() {
         </ThemedText>
 
         <ThemedView style={styles.controles}>
-
-          <TouchableOpacity
-            style={styles.boton}
+          <BotonCantidad
+            simbolo="-"
             onPress={() => setCantidad(actual => Math.max(0, actual - 1))}
-          >
-            <ThemedText style={styles.textoBoton}>
-              -
-            </ThemedText>
-          </TouchableOpacity>
+          />
 
           <ThemedText style={styles.cantidadTexto}>
             {cantidad}
           </ThemedText>
 
-          <TouchableOpacity
-            style={styles.boton}
+          <BotonCantidad
+            simbolo="+"
             onPress={() => setCantidad(actual => actual + 1)}
-          >
-            <ThemedText style={styles.textoBoton}>
-              +
-            </ThemedText>
-          </TouchableOpacity>
-
+          />
         </ThemedView>
-
       </ThemedView>
 
-      <ThemedView style={styles.resumenCard}>
-
-        <ThemedText type="subtitle">
-          Resumen del pedido
-        </ThemedText>
-
-        <ThemedText>
-          Cantidad total: {cantidad}
-        </ThemedText>
-
-        <ThemedText>
-          Total a pagar: $ {(cantidad * PRECIO_HAMBURGUESA).toLocaleString('es-CO')} COP
-        </ThemedText>
-
-      </ThemedView>
-
+      <ResumenPedido
+        cantidad={cantidad}
+        precio={PRECIO_HAMBURGUESA}
+      />
     </ThemedView>
   );
 }
@@ -86,12 +63,11 @@ const styles = StyleSheet.create({
   },
   card: {
     padding: 20,
-    borderRadius: 15,
+    borderRadius: 10,
     width: '100%',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#2e7d32',
-    gap: 10,
+    borderColor: '#ccc',
   },
   precio: {
     fontSize: 16,
@@ -104,29 +80,8 @@ const styles = StyleSheet.create({
     gap: 15,
     backgroundColor: 'transparent',
   },
-  boton: {
-    backgroundColor: '#2e7d32',
-    paddingHorizontal: 15,
-    paddingVertical: 8,
-    borderRadius: 5,
-  },
-  textoBoton: {
-    color: '#fff',
-    fontSize: 18,
-    fontWeight: 'bold',
-  },
   cantidadTexto: {
     fontSize: 18,
     marginHorizontal: 10,
-  },
-  resumenCard: {
-    marginTop: 20,
-    padding: 15,
-    borderRadius: 8,
-    width: '100%',
-    borderStyle: 'dashed',
-    borderWidth: 1,
-    borderColor: '#2e7d32',
-    gap: 10,
   },
 });
