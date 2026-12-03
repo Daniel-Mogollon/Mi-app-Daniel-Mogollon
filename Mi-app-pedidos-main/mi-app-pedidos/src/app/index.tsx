@@ -1,107 +1,51 @@
-import { useState } from 'react';
-import { StyleSheet } from 'react-native';
-import { ThemedView } from '@/components/themed-view';
-import { ThemedText } from '@/components/themed-text';
-import { BotonCantidad } from '@/components/boton-cantidad';
-import { ResumenPedido } from '@/components/resumen-pedido';
-
-const PRECIO_HAMBURGUESA = 18000;
+import { View, Text, StyleSheet } from 'react-native';
 
 export default function HomeScreen() {
-  const [cantidad, setCantidad] = useState(0);
-
   return (
-    <ThemedView style={styles.container}>
-      <ThemedText type="title" style={styles.titulo}>
-        Mi Restaurante
-      </ThemedText>
+    <View style={styles.container}>
+      <Text style={styles.titulo}>Mi App de Pedidos</Text>
 
-      <ThemedText style={styles.subtitulo}>
-        Realiza tu pedido
-      </ThemedText>
-
-      <ThemedView style={styles.card}>
-        <ThemedText type="subtitle">
+      <View style={styles.card}>
+        <Text style={styles.nombreProducto}>
           Hamburguesa Clásica
-        </ThemedText>
+        </Text>
 
-        <ThemedText style={styles.precio}>
-          $ {PRECIO_HAMBURGUESA.toLocaleString('es-CO')} COP
-        </ThemedText>
-
-        <ThemedView style={styles.controles}>
-          <BotonCantidad
-            simbolo="-"
-            onPress={() => setCantidad(cantidad > 0 ? cantidad - 1 : 0)}
-          />
-
-          <ThemedText style={styles.cantidadTexto}>
-            {cantidad}
-          </ThemedText>
-
-          <BotonCantidad
-            simbolo="+"
-            onPress={() => setCantidad(cantidad + 1)}
-          />
-        </ThemedView>
-      </ThemedView>
-
-      <ResumenPedido
-        cantidad={cantidad}
-        precio={PRECIO_HAMBURGUESA}
-      />
-
-      <ThemedView style={styles.contenedorVaciar}>
-        <BotonCantidad
-          simbolo="Vaciar pedido"
-          onPress={() => setCantidad(0)}
-        />
-      </ThemedView>
-    </ThemedView>
+        <Text style={styles.precio}>$ 18.000 COP</Text>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#f5f5f5',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 20
+    padding: 20,
   },
   titulo: {
-    marginBottom: 5,
-    textAlign: 'center'
-  },
-  subtitulo: {
-    fontSize: 16,
-    marginBottom: 25,
-    opacity: 0.7
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginBottom: 20,
+    color: '#333',
   },
   card: {
+    backgroundColor: '#fff',
     padding: 20,
     borderRadius: 10,
     width: '100%',
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#ccc'
+    elevation: 3,
+  },
+  nombreProducto: {
+    fontSize: 18,
+    fontWeight: '600',
+    marginBottom: 5,
   },
   precio: {
     fontSize: 16,
-    opacity: 0.7,
-    marginVertical: 10
-  },
-  controles: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 15,
-    backgroundColor: 'transparent'
-  },
-  cantidadTexto: {
-    fontSize: 18,
-    marginHorizontal: 10
-  },
-  contenedorVaciar: {
-    marginTop: 15,
-    backgroundColor: 'transparent'
+    color: '#666',
+    marginBottom: 15,
   },
 });
