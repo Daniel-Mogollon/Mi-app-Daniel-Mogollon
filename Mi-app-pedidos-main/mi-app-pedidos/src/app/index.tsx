@@ -18,7 +18,7 @@ export default function HomeScreen() {
 
   <TouchableOpacity
     style={styles.boton}
-    onPress={() => setCantidad(cantidad + 1)}
+    onPress={() => setCantidad(actual => Math.min(10, actual + 1))}
   >
     <Text style={styles.textoBoton}>+</Text>
   </TouchableOpacity>
