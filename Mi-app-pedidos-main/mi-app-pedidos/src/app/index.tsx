@@ -1,15 +1,25 @@
+import { useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
 export default function HomeScreen() {
+  const [cantidad, setCantidad] = useState(0);
   return (
-   <View style={styles.controles}>
-  <TouchableOpacity style={styles.boton}>
+<View style={styles.controles}>
+  <TouchableOpacity
+    style={styles.boton}
+    onPress={() => setCantidad(cantidad - 1)}
+  >
     <Text style={styles.textoBoton}>-</Text>
   </TouchableOpacity>
 
-  <Text style={styles.cantidadTexto}>0</Text>
+  <Text style={styles.cantidadTexto}>
+    {cantidad}
+  </Text>
 
-  <TouchableOpacity style={styles.boton}>
+  <TouchableOpacity
+    style={styles.boton}
+    onPress={() => setCantidad(cantidad + 1)}
+  >
     <Text style={styles.textoBoton}>+</Text>
   </TouchableOpacity>
 </View>
